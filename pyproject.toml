@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ic-python-repo"
+version = "0.1.0"
+description = "Who may change which files: rules by path for code a canister keeps as data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.urls]
+Homepage = "https://github.com/smart-social-contracts/ic-python-repo"
+
+[tool.setuptools]
+packages = ["ic_python_repo"]
