@@ -12,7 +12,11 @@ jobs:
       matrix:
         python: ["3.10", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      # Not actions/checkout: this repository's commits are SHA-256, which it does not fetch.
+      - run: |
+          git clone --quiet "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+          git fetch --quiet origin "$GITHUB_REF"
+          git checkout --quiet FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
